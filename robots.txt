@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loaitayem.github.io/large-print/sitemap.xml
