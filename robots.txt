@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://loaitayem.github.io/large-print/sitemap.xml
+Sitemap: https://loaitayem.github.io/fabroq-free-tools/sitemap.xml
