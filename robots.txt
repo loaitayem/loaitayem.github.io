@@ -3,3 +3,5 @@ Allow: /
 
 Sitemap: https://loaitayem.github.io/large-print/sitemap.xml
 Sitemap: https://loaitayem.github.io/fabroq-free-tools/sitemap.xml
+Sitemap: https://loaitayem.github.io/forge-gamedev-tools/sitemap.xml
+Sitemap: https://loaitayem.github.io/sitemap.xml
