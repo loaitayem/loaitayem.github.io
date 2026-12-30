@@ -39,7 +39,7 @@
     var all = pairUp(a, b), odd = all.filter(function (p) { return p.odd; }); if (!odd.length || !lookalikes(odd, all)) return null;
     var side = script(odd[0].x) ? 'x' : 'y', other = side === 'x' ? 'y' : 'x', from = [], to = [];
     odd.forEach(function (p) { if (from.indexOf(p[side]) < 0) { from.push(p[side]); to.push(p[other]); } });
-    return { side: side, text: all.map(function (p) { return p.odd ? p[other] : p[side]; }).join(''), says: script(odd[0][side]) + ' ' + from.join(' ') + ' → Latin ' + to.join(' ') };
+    return { side: side, text: all.map(function (p) { return p.odd ? p[other] : p[side]; }).join(''), kind: script(odd[0][side]), says: to.map(function (c) { return '“' + c + '”'; }).join(', ').replace(/, ([^,]*)$/, ' and $1'), many: to.length > 1 };
   }
   function lookalikes(odd, all) { // one sentence when every difference is such a letter in the same text, and no true Latin twin of it stands there too
     var side = script(odd[0].x || '') ? 'x' : 'y', other = side === 'x' ? 'y' : 'x', kind = script(odd[0][side] || '');
@@ -52,7 +52,7 @@
   function explain(a, b) {
     if (!a || !b) return 'Put one code in each box.';
     if (tooLong(a, b)) return 'That’s too long for this box. It takes up to ' + LONG + ' characters.';
-    var wild = /[*?]/.test(a) ? ' In a lookup, a question mark (?) in your order stands for any one character and an asterisk (*) for any text. A tilde (~) in front means the sign itself.' : '';
+    var wild = /[*?~]/.test(a) ? ' In a lookup, a question mark (?) in your order stands for any one character and an asterisk (*) for any text. A tilde (~) in front means the sign itself.' : '';
     var all = pairUp(a, b), odd = all.filter(function (p) { return p.odd; });
     if (!odd.length) return (a === b ? 'The text is the same.' : 'Only the capitals differ, and VLOOKUP ignores capitals.') + (a === b && /^\s*[-+]?(\d+([.,]\d+)*|[.,]\d+)\s*$/.test(a) ? ' If VLOOKUP still finds nothing, one of them may be stored as a number and the other as text.' : '') + wild;
     var twins = lookalikes(odd, all); if (twins) return twins + wild;
@@ -86,7 +86,7 @@
     paint(order, 'x', pairs); paint(prices, 'y', pairs);
     swap.hidden = !before && !can; swap.textContent = before ? 'Undo' : 'Use Latin letters';
     clearTimeout(wait); // read out once the typing rests
-    wait = setTimeout(function () { out.textContent = says || explain(order.value, prices.value) + (can ? ' ' + can.says + '?' : ''); }, rest);
+    wait = setTimeout(function () { out.textContent = says || explain(order.value, prices.value) + (can ? ' Change ' + (can.many ? 'them to Latin letters?' : 'it to a Latin letter?') : ''); }, rest);
   }
   // Enter and Show me only compare. A code changes on the other button alone, and Undo brings it back
   form.addEventListener('submit', function (e) { e.preventDefault(); show(0); });
@@ -94,7 +94,7 @@
     if (before) { before.input.value = before.text; before = null; return show(0); }
     var can = latin(order.value, prices.value); if (!can) return;
     var input = can.side === 'x' ? order : prices; before = { input: input, text: input.value }; input.value = can.text;
-    show(0, 'Changed: ' + can.says + '. ' + (price() ? 'VLOOKUP finds the price: $13.60.' : explain(order.value, prices.value)));
+    show(0, 'The ' + can.says + (can.many ? ' are Latin letters now. ' : ' is a Latin letter now. ') + (price() ? 'VLOOKUP finds the price: $13.60.' : explain(order.value, prices.value)));
   });
   [order, prices].forEach(function (n) {
     n.readOnly = false;
