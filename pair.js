@@ -54,7 +54,7 @@
     if (tooLong(a, b)) return 'That’s too long for this box. It takes up to ' + LONG + ' characters.';
     var wild = /[*?]/.test(a) ? ' In a lookup, a question mark (?) in your order stands for any one character and an asterisk (*) for any text. A tilde (~) in front means the sign itself.' : '';
     var all = pairUp(a, b), odd = all.filter(function (p) { return p.odd; });
-    if (!odd.length) return (a === b ? 'The text is the same.' : 'Only the capitals differ, and VLOOKUP ignores capitals.') + (a === b && /^\s*[-+]?[.,]?\d[\d.,]*\s*$/.test(a) ? ' If VLOOKUP still finds nothing, one of them may be stored as a number and the other as text.' : '') + wild;
+    if (!odd.length) return (a === b ? 'The text is the same.' : 'Only the capitals differ, and VLOOKUP ignores capitals.') + (a === b && /^\s*[-+]?(\d+([.,]\d+)*|[.,]\d+)\s*$/.test(a) ? ' If VLOOKUP still finds nothing, one of them may be stored as a number and the other as text.' : '') + wild;
     var twins = lookalikes(odd, all); if (twins) return twins + wild;
     if (odd.length > 3) return odd.length + ' differences, your order first: ' + odd.map(function (p) { return (p.x === null ? 'nothing' : name(p.x, p.y)) + ' / ' + (p.y === null ? 'nothing' : name(p.y, p.x)); }).join(', ') + '.' + wild;
     var extra = function (side, at) { return odd.filter(function (p) { return p[side] !== null && p[side === 'x' ? 'y' : 'x'] === null; }).map(function (p) { return name(p[side]) + ', character ' + (p[at] + 1); }).join('; '); };
@@ -66,7 +66,7 @@
   root.fabroqPair = { pairUp: pairUp, explain: explain, split: split, latin: latin };
   if (typeof document === 'undefined') return;
 
-  var form = document.querySelector('.codes'), order = document.getElementById('order'), prices = document.getElementById('list'), out = form.querySelector('output'), press = form.querySelector('button'), swap = document.getElementById('swap'), wait, before = null;
+  var form = document.querySelector('.codes'), order = document.getElementById('order'), prices = document.getElementById('list'), out = form.querySelector('output'), press = form.querySelector('button'), swap = document.getElementById('swap'), till = document.getElementById('till'), wait, before = null, sample = [order.value, prices.value];
   function paint(input, side, pairs) {
     var layer = input.previousElementSibling, hits = {};
     layer.textContent = '';
@@ -75,7 +75,13 @@
     split(input.value).forEach(function (c, k) { var n = document.createElement(hits[k] ? 'mark' : 'i'); n.textContent = c; layer.append(n); });
     layer.scrollLeft = input.scrollLeft;
   }
+  // the price belongs to the sample alone: lost with the look-alikes, back with the Latin letters, gone with a visitor's own codes
+  function price() {
+    var own = prices.value !== sample[1] || (order.value !== sample[0] && order.value !== sample[1]), won = !own && order.value === sample[1];
+    till.className = 'till' + (own ? ' own' : won ? ' won' : ''); till.lastChild.textContent = won ? '$13.60' : '#N/A'; return won;
+  }
   function show(rest, says) {
+    price();
     var pairs = tooLong(order.value, prices.value) ? null : pairUp(order.value, prices.value), can = before ? null : latin(order.value, prices.value);
     paint(order, 'x', pairs); paint(prices, 'y', pairs);
     swap.hidden = !before && !can; swap.textContent = before ? 'Undo' : 'Use Latin letters';
@@ -88,7 +94,7 @@
     if (before) { before.input.value = before.text; before = null; return show(0); }
     var can = latin(order.value, prices.value); if (!can) return;
     var input = can.side === 'x' ? order : prices; before = { input: input, text: input.value }; input.value = can.text;
-    show(0, 'Changed: ' + can.says + '. ' + explain(order.value, prices.value));
+    show(0, 'Changed: ' + can.says + '. ' + (price() ? 'VLOOKUP finds the price: $13.60.' : explain(order.value, prices.value)));
   });
   [order, prices].forEach(function (n) {
     n.readOnly = false;
