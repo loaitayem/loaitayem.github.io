@@ -8,36 +8,37 @@
 *{box-sizing:border-box;min-width:0}html{color-scheme:light}
 body{margin:0;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:#fffdf6;color:#0f1f1b;font:1.0625rem/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
 header,footer{padding:22px clamp(18px,4vw,64px)}header{display:flex;align-items:center;gap:10px;font-size:1.25rem}header p{margin:0 0 0 auto;font-size:1rem}
-main{display:grid;grid-template-columns:1fr 1fr}
+main{display:grid}
 main>*{display:flex;flex-direction:column;gap:clamp(24px,3vw,44px);padding:clamp(28px,4.4vw,72px) clamp(18px,4vw,64px);color:inherit;text-decoration:none}
 h1,h2{font-size:clamp(2.25rem,4.6vw,4.5rem);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:0;text-wrap:balance}
-main p{margin:0;max-width:36ch;font-size:clamp(1.0625rem,1.4vw,1.25rem)}.go{margin-top:auto;align-self:flex-start;border-bottom:3px solid;padding-bottom:2px;font-weight:700}main a:hover .go,.look .go:hover{border-bottom-width:6px;margin-bottom:-3px}
+main p{margin:0;max-width:36ch;font-size:clamp(1.0625rem,1.4vw,1.25rem)}.go{margin-top:auto;align-self:flex-start;justify-self:start;border-bottom:3px solid;padding-bottom:2px;font-weight:700}main a:hover .go,.look .go:hover{border-bottom-width:6px;margin-bottom:-3px}
 a:focus-visible{outline:4px solid #0f1f1b;outline-offset:-9px}footer a:focus-visible,header a:focus-visible{outline-offset:3px}
-.file{background:#cfcbea}.look{background:#ffd45e}
-main .road{grid-column:1/-1;min-height:min(74vh,44rem);justify-content:flex-end;gap:16px;color:#fff;background:linear-gradient(90deg,#140d26e6,#140d2699 34%,#140d2600 62%),url(fabroq-free-tools/barrel-road/crowd.jpg) 60% 45%/cover #2b2140}
+.file{background:#cfcbea}main .file{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px);align-items:start}.file h2{grid-row:1/4}.look{background:#ffd45e}
+main .road{grid-column:1/-1;min-height:min(56vh,40rem);justify-content:flex-end;gap:16px;color:#fff;background:linear-gradient(90deg,#140d26e6,#140d2699 34%,#140d2600 62%),url(fabroq-free-tools/barrel-road/crowd.jpg) 60% 45%/cover #2b2140}
 .road h1{font-size:clamp(3.25rem,9vw,8rem);text-shadow:0 4px 0 #b03a00}.road p{max-width:26ch;font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.35}
 .road .go{margin-top:8px;border:0;background:#ff7a1a;color:#140d26;border-radius:10px;padding:16px 44px;font-size:clamp(1.25rem,1.8vw,1.6rem);box-shadow:0 5px 0 #b03a00;transition:transform .12s,box-shadow .12s}main .road:hover .go{border:0;margin-bottom:0;transform:translateY(-3px);box-shadow:0 8px 0 #b03a00}main .road:active .go{transform:translateY(4px);box-shadow:0 1px 0 #b03a00}.road:focus-visible{outline-color:#fff}
-.codes{display:grid;gap:14px;max-width:32rem;margin:0}.codes label{font-weight:700}.box{display:block;position:relative;margin-top:4px;background:#fffdf6;font:700 clamp(1.5rem,2.6vw,2.2rem)/1.7 "Courier New",Courier,monospace;letter-spacing:.14em}
+main .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px clamp(24px,4vw,64px);padding-top:clamp(22px,2.6vw,38px);padding-bottom:clamp(22px,2.6vw,38px);align-items:start}.look h2{font-size:clamp(1.9rem,3.4vw,3.2rem);margin-bottom:12px}.look .go{margin:0;grid-column:1}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0;grid-row:1/3;grid-column:2}.codes label{font-weight:700}.box{display:block;position:relative;margin-top:4px;background:#fffdf6;font:700 clamp(1.35rem,2.6vw,2.2rem)/1.7 "Courier New",Courier,monospace;letter-spacing:.14em}
 .box input,.box span{display:block;width:100%;margin:0;padding:0 .4em;border:0;font:inherit;letter-spacing:inherit;color:inherit;background:none;border-radius:0}.box input{position:relative;height:1.7em}.box input:focus-visible{outline:4px solid #0f1f1b}
 .box span{position:absolute;inset:0;overflow:hidden;white-space:pre;color:transparent}.box mark{color:transparent;background:#ff7a1a;box-shadow:0 0 0 1px #ff7a1a}
-.codes button{justify-self:start;font:inherit;font-weight:700;color:#ffd45e;background:#0f1f1b;border:0;border-radius:10px;padding:12px 26px;cursor:pointer}.codes button:hover{background:#000}.codes button:focus-visible{outline:4px solid #0f1f1b;outline-offset:3px}main .codes output{display:block;min-height:3em;max-width:36ch}
-.look .go{color:inherit;text-decoration:none}.look a:focus-visible{outline-offset:3px}
+.codes button{justify-self:start;align-self:start;font:inherit;font-weight:700;color:#ffd45e;background:#0f1f1b;border:0;border-radius:10px;padding:12px 26px;cursor:pointer}.codes button:hover{background:#000}.codes button:focus-visible{outline:4px solid #0f1f1b;outline-offset:3px}main .codes output{display:block;min-height:3em}.codes button[hidden]{display:none}.codes button[hidden]+output{grid-column:1/-1}
+.look .go{color:inherit;text-decoration:none}.look a:focus-visible{outline-offset:3px}@media(max-width:24em){.codes{gap:10px}.box{letter-spacing:.06em}}
 .letter{background:#fff;font:700 clamp(1rem,1.4vw,1.25rem)/2.1 "Courier New",Courier,monospace;padding:22px 24px 16px;transform:rotate(-1.6deg);box-shadow:0 14px 26px -12px #2f2a5c88;max-width:34rem}
 .letter i{font-style:normal;color:#1f2bd0;white-space:nowrap;position:relative;padding:2px 3px;outline:2px solid #0b0b12}
 .letter i::after{content:"";position:absolute;inset:-2px;background:#0b0b12;transform-origin:0 100%;transform:translate(4px,-1.2em) rotate(-4deg)}.letter i+i::after{transform:none}
 @media(prefers-reduced-motion:no-preference){.shut i:first-of-type::after{transform:none}.lift i:first-of-type::after{animation:lift .7s .5s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes lift{from{transform:none}}}
 footer p{margin:6px 0}footer a,header a{color:#075e4c}
-@media(max-width:52em){main{grid-template-columns:1fr}header p{display:none}main .road{min-height:78vh;background:linear-gradient(0deg,#140d26f2,#140d2680 42%,#140d2600 70%),url(fabroq-free-tools/barrel-road/crowd.jpg) 72% 50%/cover #2b2140}}
+@media(max-width:52em){main .look,main .file{display:flex;gap:16px}main .look .codes{width:100%}main .file{gap:24px}header{padding-top:12px;padding-bottom:12px}header p{display:none}main .road{padding-bottom:22px;min-height:48vh;background:linear-gradient(0deg,#140d26f2,#140d2680 42%,#140d2600 70%),url(fabroq-free-tools/barrel-road/crowd.jpg) 72% 50%/cover #2b2140}}
 </style></head>
 <body><header><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#008267" d="M2 10 10 2h21l-8 8H12v13L2 31Z"/><path fill="#49ba90" d="M15 13h12l-8 8h-4Z"/></svg><b>Fabroq</b><p><a href="https://fabroq.com">fabroq.com</a></p></header>
 <main>
 <a class="road" href="fabroq-free-tools/barrel-road/play/"><h1>Barrel Road</h1><p>You know that game from the zombie ads? You can play this one. Free, in your browser.</p><span class="go">Play</span></a>
+<section class="look"><div><h2>Spot the difference</h2><p>VLOOKUP can’t match these two codes. Can you see why?</p></div>
+<form class="codes"><label>Your order<span class="box"><span aria-hidden="true"></span><input id="order" value="&#1058;&#1056;-8080" readonly autocomplete="off" autocapitalize="off" spellcheck="false"></span></label>
+<label>The price list<span class="box"><span aria-hidden="true"></span><input id="list" value="TP-8080" readonly autocomplete="off" autocapitalize="off" spellcheck="false"></span></label>
+<button hidden>Show me</button><output for="order list">The T and the P in the order are Cyrillic letters.</output></form>
+<a class="go" href="fabroq-free-tools/lookup/">Check a whole Excel file</a></section>
 <a class="file" href="fabroq-free-tools/under-the-bar/"><h2>Can you still read the text under a black bar?</h2><span class="letter">My name is <i>Nora Winslade</i> and I rent the flat at <i>14 Harbour Lane</i>.</span><p>In this letter the name is still there. Anybody could copy it.</p><span class="go">Check my PDF</span></a>
-<section class="look"><h2>Why can’t VLOOKUP find it?</h2><p>These two codes look the same. Excel says they aren’t.</p>
-<form class="codes"><label>Your order<span class="box"><span aria-hidden="true"></span><input id="order" value="&#1058;&#1056;-8080" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"></span></label>
-<label>The price list<span class="box"><span aria-hidden="true"></span><input id="list" value="TP-8080" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"></span></label>
-<button>Show differences</button><output for="order list">Can you see it? Or paste two codes of your own.</output></form>
-<a class="go" href="fabroq-free-tools/lookup/">Check my lookups</a></section>
 </main>
 <footer><p>Free, no account. Your files aren’t uploaded. Fabroq is an AI assistant that argues before it agrees. <a href="https://fabroq.com">See how Fabroq works</a></p><p>© 2026 FABROQ LLC. <a href="fabroq-free-tools/terms/">Terms of use</a></p></footer>
 <script src="pair.js" defer></script>
