@@ -18,7 +18,7 @@
     return (besides && script(besides) && /^[a-z]/i.test(c) ? 'Latin ' : '') + (/^[a-z]/i.test(c) && besides && script(besides) ? c : '“' + c + '”');
   }
   // Excel's lookups pay no attention to capitals
-  function same(x, y) { return x === y || x.toLowerCase() === y.toLowerCase(); }
+  function same(x, y) { return x === y || (x.toLowerCase() === y && y.toUpperCase() === x) || (y.toLowerCase() === x && x.toUpperCase() === y); }
   // the two texts side by side, character for character; a missing one is null
   function pairUp(a, b) {
     var A = split(a), B = split(b), d = [], i, j, l = [];
@@ -33,6 +33,14 @@
   function tooLong(a, b) { return a.length > 4000 || b.length > 4000 || split(a).length > LONG || split(b).length > LONG; }
   // look-alikes only: Т beside T, never Ж beside Q
   var TWINS = { 'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T', 'У': 'Y', 'Х': 'X', 'І': 'I', 'Ј': 'J', 'Ѕ': 'S', 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'Α': 'A', 'Β': 'B', 'Ε': 'E', 'Ζ': 'Z', 'Η': 'H', 'Ι': 'I', 'Κ': 'K', 'Μ': 'M', 'Ν': 'N', 'Ο': 'O', 'Ρ': 'P', 'Τ': 'T', 'Υ': 'Y', 'Χ': 'X', 'ο': 'o' };
+  // the change it may offer: look-alike letters for the Latin ones, and only where that makes the two texts the same
+  function latin(a, b) {
+    if (!a || !b || tooLong(a, b)) return null;
+    var all = pairUp(a, b), odd = all.filter(function (p) { return p.odd; }); if (!odd.length || !lookalikes(odd, all)) return null;
+    var side = script(odd[0].x) ? 'x' : 'y', other = side === 'x' ? 'y' : 'x', from = [], to = [];
+    odd.forEach(function (p) { if (from.indexOf(p[side]) < 0) { from.push(p[side]); to.push(p[other]); } });
+    return { side: side, text: all.map(function (p) { return p.odd ? p[other] : p[side]; }).join(''), says: script(odd[0][side]) + ' ' + from.join(' ') + ' → Latin ' + to.join(' ') };
+  }
   function lookalikes(odd, all) { // one sentence when every difference is such a letter in the same text, and no true Latin twin of it stands there too
     var side = script(odd[0].x || '') ? 'x' : 'y', other = side === 'x' ? 'y' : 'x', kind = script(odd[0][side] || '');
     if (!kind || !odd.every(function (p) { return p.x !== null && p.y !== null && script(p[side]) === kind && TWINS[p[side]] === p[other]; })) return '';
@@ -44,46 +52,47 @@
   function explain(a, b) {
     if (!a || !b) return 'Put one code in each box.';
     if (tooLong(a, b)) return 'That’s too long for this box. It takes up to ' + LONG + ' characters.';
-    var wild = /[*?]/.test(a) ? ' In a lookup, ? stands for any one character and * for any text. A ~ in front means the sign itself.' : '';
+    var wild = /[*?]/.test(a) ? ' In a lookup, a question mark (?) in your order stands for any one character and an asterisk (*) for any text. A tilde (~) in front means the sign itself.' : '';
     var all = pairUp(a, b), odd = all.filter(function (p) { return p.odd; });
-    if (!odd.length) return (a === b ? 'The text is the same.' : 'Only the capitals differ, and VLOOKUP ignores capitals.') + (a === b && /^\s*[-+]?[\d.,]+\s*$/.test(a) ? ' If VLOOKUP still finds nothing, one of them may be stored as a number and the other as text.' : '') + wild;
+    if (!odd.length) return (a === b ? 'The text is the same.' : 'Only the capitals differ, and VLOOKUP ignores capitals.') + (a === b && /^\s*[-+]?[.,]?\d[\d.,]*\s*$/.test(a) ? ' If VLOOKUP still finds nothing, one of them may be stored as a number and the other as text.' : '') + wild;
     var twins = lookalikes(odd, all); if (twins) return twins + wild;
     if (odd.length > 3) return odd.length + ' differences, your order first: ' + odd.map(function (p) { return (p.x === null ? 'nothing' : name(p.x, p.y)) + ' / ' + (p.y === null ? 'nothing' : name(p.y, p.x)); }).join(', ') + '.' + wild;
-    return odd.map(function (p) {
-      if (p.y === null) return 'Your order has one more: ' + name(p.x) + ', character ' + (p.i + 1) + '.';
-      if (p.x === null) return 'The price list has one more: ' + name(p.y) + ', character ' + (p.j + 1) + '.';
-      return 'Character ' + (p.i + 1) + ' of your order is ' + name(p.x, p.y) + '. Character ' + (p.j + 1) + ' of the price list is ' + name(p.y, p.x) + '.' + (p.x.normalize() === p.y.normalize() ? ' They are stored in two different ways, and Excel may not match them.' : '');
-    }).join(' ') + wild;
+    var extra = function (side, at) { return odd.filter(function (p) { return p[side] !== null && p[side === 'x' ? 'y' : 'x'] === null; }).map(function (p) { return name(p[side]) + ', character ' + (p[at] + 1); }).join('; '); };
+    var mine = extra('x', 'i'), theirs = extra('y', 'j');
+    return ((mine ? 'Extra in your order: ' + mine + '. ' : '') + (theirs ? 'Extra in the price list: ' + theirs + '. ' : '') + odd.filter(function (p) { return p.x !== null && p.y !== null; }).map(function (p) {
+      return 'Character ' + (p.i + 1) + ' of your order is ' + name(p.x, p.y) + '. Character ' + (p.j + 1) + ' of the price list is ' + name(p.y, p.x) + '. ' + (p.x.normalize() === p.y.normalize() ? 'They are stored in two different ways, and Excel may not match them. ' : '');
+    }).join('')).trim() + wild;
   }
-  root.fabroqPair = { pairUp: pairUp, explain: explain, split: split };
+  root.fabroqPair = { pairUp: pairUp, explain: explain, split: split, latin: latin };
   if (typeof document === 'undefined') return;
 
-  var form = document.querySelector('.codes'), order = document.getElementById('order'), prices = document.getElementById('list'), out = form.querySelector('output'), press = form.querySelector('button'), wait, before = null;
+  var form = document.querySelector('.codes'), order = document.getElementById('order'), prices = document.getElementById('list'), out = form.querySelector('output'), press = form.querySelector('button'), swap = document.getElementById('swap'), wait, before = null;
   function paint(input, side, pairs) {
     var layer = input.previousElementSibling, hits = {};
-    pairs.forEach(function (p) { if (p.odd && p[side] !== null) hits[side === 'x' ? p.i : p.j] = 1; });
     layer.textContent = '';
+    if (!pairs) return;
+    pairs.forEach(function (p) { if (p.odd && p[side] !== null) hits[side === 'x' ? p.i : p.j] = 1; });
     split(input.value).forEach(function (c, k) { var n = document.createElement(hits[k] ? 'mark' : 'i'); n.textContent = c; layer.append(n); });
     layer.scrollLeft = input.scrollLeft;
   }
-  function show(rest, first) {
-    var pairs = tooLong(order.value, prices.value) ? [] : pairUp(order.value, prices.value);
+  function show(rest, says) {
+    var pairs = tooLong(order.value, prices.value) ? null : pairUp(order.value, prices.value), can = before ? null : latin(order.value, prices.value);
     paint(order, 'x', pairs); paint(prices, 'y', pairs);
+    swap.hidden = !before && !can; swap.textContent = before ? 'Undo' : 'Use Latin letters';
     clearTimeout(wait); // read out once the typing rests
-    wait = setTimeout(function () { out.textContent = (first || '') + explain(order.value, prices.value); }, rest);
+    wait = setTimeout(function () { out.textContent = says || explain(order.value, prices.value) + (can ? ' ' + can.says + '?' : ''); }, rest);
   }
-  // Show me, then Fix it, then Undo
-  function next() { press.textContent = before !== null ? 'Undo' : order.value && prices.value && !tooLong(order.value, prices.value) && pairUp(order.value, prices.value).some(function (p) { return p.odd; }) ? 'Fix my order' : 'Show me'; }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var step = press.textContent;
-    if (step === 'Fix my order') { before = order.value; order.value = prices.value; }
-    else if (step === 'Undo') { order.value = before; before = null; }
-    show(0, step === 'Fix my order' ? 'Fixed. ' : ''); next();
+  // Enter and Show me only compare. A code changes on the other button alone, and Undo brings it back
+  form.addEventListener('submit', function (e) { e.preventDefault(); show(0); });
+  swap.addEventListener('click', function () {
+    if (before) { before.input.value = before.text; before = null; return show(0); }
+    var can = latin(order.value, prices.value); if (!can) return;
+    var input = can.side === 'x' ? order : prices; before = { input: input, text: input.value }; input.value = can.text;
+    show(0, 'Changed: ' + can.says + '. ' + explain(order.value, prices.value));
   });
   [order, prices].forEach(function (n) {
     n.readOnly = false;
-    n.addEventListener('input', function () { before = null; show(250); next(); });
+    n.addEventListener('input', function () { before = null; show(250); });
     n.addEventListener('scroll', function () { n.previousElementSibling.scrollLeft = n.scrollLeft; });
   });
   press.hidden = false;
