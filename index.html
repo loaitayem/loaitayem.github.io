@@ -28,8 +28,9 @@ main .look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:
 .letter i{font-style:normal;color:#1f2bd0;white-space:nowrap;position:relative;padding:2px 3px;outline:2px solid #0b0b12}
 .letter i::after{content:"";position:absolute;inset:-2px;background:#0b0b12;transform-origin:0 100%;transform:translate(4px,-1.2em) rotate(-4deg)}.letter i+i::after{transform:none}
 @media(prefers-reduced-motion:no-preference){.shut i:first-of-type::after{transform:none}.lift i:first-of-type::after{animation:lift .7s .5s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes lift{from{transform:none}}}
+.slipside{background:#f6c9cf}main .slipside{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px);align-items:start}.slipside h2{grid-row:1/4}.slip{display:block;background:#fff;font:clamp(1rem,1.3vw,1.2rem)/2 "Courier New",Courier,monospace;padding:18px 24px;transform:rotate(1.2deg);box-shadow:0 14px 26px -12px #5a1e2a88;max-width:30rem}.slip b{background:#ffd45e;padding:2px 5px}
 footer p{margin:6px 0}footer a,header a{color:#075e4c}
-@media(max-width:52em){main .look,main .file{display:flex;gap:16px}main .look .codes{width:100%}main .file{gap:24px}header{padding-top:12px;padding-bottom:12px}header p{display:none}main .road{padding-bottom:22px;min-height:48vh;background:linear-gradient(0deg,#140d26f2,#140d2680 42%,#140d2600 70%),url(fabroq-free-tools/barrel-road/crowd.jpg) 72% 50%/cover #2b2140}}
+@media(max-width:52em){main .look,main .file,main .slipside{display:flex;gap:16px}main .look .codes{width:100%}main .file{gap:24px}header{padding-top:12px;padding-bottom:12px}header p{display:none}main .road{padding-bottom:22px;min-height:48vh;background:linear-gradient(0deg,#140d26f2,#140d2680 42%,#140d2600 70%),url(fabroq-free-tools/barrel-road/crowd.jpg) 72% 50%/cover #2b2140}}
 </style></head>
 <body><header><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#008267" d="M2 10 10 2h21l-8 8H12v13L2 31Z"/><path fill="#49ba90" d="M15 13h12l-8 8h-4Z"/></svg><b>Fabroq</b><p><a href="https://fabroq.com">fabroq.com</a></p></header>
 <main>
@@ -40,6 +41,7 @@ footer p{margin:6px 0}footer a,header a{color:#075e4c}
 <div class="till" id="till"><span>Price</span><b>#N/A</b></div><div class="do"><button hidden>Show me</button><button type="button" id="swap" hidden>Use Latin letters</button></div><output for="order list">In this example the “T” and “P” in your order are Cyrillic letters.</output></form>
 <a class="go" href="fabroq-free-tools/lookup/">Check a whole Excel file</a></section>
 <a class="file" href="fabroq-free-tools/under-the-bar/"><h2>Can you still read the text under a black bar?</h2><span class="letter">My name is <i>Nora Winslade</i> and I rent the flat at <i>14 Harbour Lane</i>.</span><p>In this letter the name is still there. Anybody could copy it.</p><span class="go">Check my PDF</span></a>
+<a class="slipside" href="https://stand.fabroq.com/"><h2>They kept part of your money. Did they say why?</h2><span class="slip" aria-hidden="true">Cleaning: <b>$185.00</b><br>Wall repair and paint: <b>$412.50</b><br>Blinds: <b>$96.75</b><br>Your refund: $755.75</span><p>In this made-up letter they kept $694.25. It doesn’t say how they came up with $185 for cleaning. Take a picture of yours, tap a charge, and copy the question to send back.</p><span class="go">Check their letter</span></a>
 </main>
 <footer><p>Free, no account. Your files aren’t uploaded. Fabroq is an AI assistant that argues before it agrees. <a href="https://fabroq.com">See how Fabroq works</a></p><p>© 2026 FABROQ LLC. <a href="fabroq-free-tools/terms/">Terms of use</a></p></footer>
 <script src="pair.js" defer></script>
